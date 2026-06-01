@@ -1,0 +1,32 @@
+# ── Secrets ───────────────────────────────────────────────────────────────────
+.env
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+*.egg-info/
+
+# ── Node / Frontend ───────────────────────────────────────────────────────────
+node_modules/
+jarvis-ui/node_modules/
+jarvis-ui/dist/
+
+# ── FreeLLMAPI (external repo — clone separately, see README) ─────────────────
+freellmapi/
+
+# ── Runtime data ──────────────────────────────────────────────────────────────
+logs/
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# ── Editor / OS ───────────────────────────────────────────────────────────────
+.DS_Store
+.vscode/
+.claude/
+.kiro/

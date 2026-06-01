@@ -1,0 +1,243 @@
+/* ── DRAMATIC Boot Sequence ── */
+
+.boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000308;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.boot-phase-5 {
+  opacity: 0;
+}
+
+/* ── Screen flicker before detonation (phase 2) ── */
+.boot-flicker {
+  position: absolute;
+  inset: 0;
+  animation: flicker 0.15s ease infinite;
+  background: rgba(0, 212, 255, 0.03);
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0; }
+  20% { opacity: 1; }
+  40% { opacity: 0; }
+  60% { opacity: 0.7; }
+  80% { opacity: 0; }
+}
+
+/* ── DETONATION flash — massive radial explosion ── */
+.boot-ignition {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 150vmax;
+  height: 150vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(0, 240, 255, 0.7) 15%,
+    rgba(0, 100, 255, 0.3) 40%,
+    transparent 65%
+  );
+  animation: detonation 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.boot-ignition-secondary {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120vmax;
+  height: 120vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    transparent 0%,
+    rgba(0, 212, 255, 0.15) 30%,
+    rgba(0, 100, 255, 0.08) 50%,
+    transparent 70%
+  );
+  animation: detonation 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+  opacity: 0;
+}
+
+@keyframes detonation {
+  0%   { transform: translate(-50%, -50%) scale(0.02); opacity: 1; }
+  20%  { opacity: 1; }
+  50%  { transform: translate(-50%, -50%) scale(0.7); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+/* ── Horizontal lens flare streak ── */
+.boot-streak {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform: translateY(-50%) scaleX(0);
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 200, 255, 0.6) 20%,
+    rgba(255, 255, 255, 1) 48%,
+    rgba(255, 255, 255, 1) 52%,
+    rgba(0, 200, 255, 0.6) 80%,
+    transparent 100%
+  );
+  animation: streakFlash 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  box-shadow:
+    0 0 30px rgba(0, 212, 255, 0.9),
+    0 0 80px rgba(0, 150, 255, 0.5),
+    0 0 150px rgba(0, 100, 255, 0.3);
+}
+
+@keyframes streakFlash {
+  0%   { transform: translateY(-50%) scaleX(0); opacity: 1; }
+  30%  { transform: translateY(-50%) scaleX(1.1); opacity: 1; }
+  60%  { transform: translateY(-50%) scaleX(1); opacity: 0.8; }
+  100% { transform: translateY(-50%) scaleX(1); opacity: 0; height: 1px; }
+}
+
+/* ── Status text ── */
+.boot-status-text {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: textFadeIn 1.2s ease 0.8s both;
+}
+
+.boot-label {
+  font-family: 'Courier New', monospace;
+  font-size: 18px;
+  letter-spacing: 12px;
+  color: #00d4ff;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.9), 0 0 50px rgba(0, 150, 255, 0.5);
+}
+
+.boot-sublabel {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 6px;
+  color: rgba(0, 212, 255, 0.4);
+  animation: pulse 1.5s ease infinite;
+}
+
+@keyframes textFadeIn {
+  from { opacity: 0; transform: translateY(20px); letter-spacing: 20px; }
+  to   { opacity: 1; transform: translateY(0); letter-spacing: 12px; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BOOT PHASE — opacity only on orb container (NO transforms)
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+body[data-boot-phase="0"] .orb-fullscreen {
+  opacity: 0;
+}
+
+body[data-boot-phase="1"] .orb-fullscreen {
+  opacity: 0.6;
+  transition: opacity 2s ease;
+}
+
+body[data-boot-phase="2"] .orb-fullscreen {
+  opacity: 0.85;
+  transition: opacity 1s ease;
+}
+
+body[data-boot-phase="3"] .orb-fullscreen,
+body[data-boot-phase="4"] .orb-fullscreen,
+body[data-boot-phase="5"] .orb-fullscreen {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* ── Side panels: hidden until phase 4 ── */
+body[data-boot-phase="0"] .float-panels,
+body[data-boot-phase="1"] .float-panels,
+body[data-boot-phase="2"] .float-panels,
+body[data-boot-phase="3"] .float-panels {
+  opacity: 0;
+}
+
+body[data-boot-phase="0"] .float-left,
+body[data-boot-phase="1"] .float-left,
+body[data-boot-phase="2"] .float-left,
+body[data-boot-phase="3"] .float-left {
+  transform: translateX(-60px);
+}
+
+body[data-boot-phase="0"] .float-right,
+body[data-boot-phase="1"] .float-right,
+body[data-boot-phase="2"] .float-right,
+body[data-boot-phase="3"] .float-right {
+  transform: translateX(60px);
+}
+
+body[data-boot-phase="4"] .float-panels,
+body[data-boot-phase="5"] .float-panels {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 1s ease 0.5s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+
+/* ── Top bar ── */
+body[data-boot-phase="0"] .hud-topbar,
+body[data-boot-phase="1"] .hud-topbar,
+body[data-boot-phase="2"] .hud-topbar,
+body[data-boot-phase="3"] .hud-topbar {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+body[data-boot-phase="4"] .hud-topbar,
+body[data-boot-phase="5"] .hud-topbar {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease 0.3s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+/* ── Footer ── */
+body[data-boot-phase="0"] .hud-footer,
+body[data-boot-phase="1"] .hud-footer,
+body[data-boot-phase="2"] .hud-footer,
+body[data-boot-phase="3"] .hud-footer {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+body[data-boot-phase="4"] .hud-footer,
+body[data-boot-phase="5"] .hud-footer {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease 0.4s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+}
+
+/* ── Center hint ── */
+body[data-boot-phase="0"] .center-hint,
+body[data-boot-phase="1"] .center-hint,
+body[data-boot-phase="2"] .center-hint,
+body[data-boot-phase="3"] .center-hint {
+  opacity: 0;
+}
+
+body[data-boot-phase="4"] .center-hint,
+body[data-boot-phase="5"] .center-hint {
+  opacity: 1;
+  transition: opacity 0.8s ease 1.5s;
+}
