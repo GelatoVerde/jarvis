@@ -1,0 +1,14 @@
+#!/bin/bash
+export OJ_MODEL="${OJ_MODEL:-qwen4-35b-a3b-atx}"
+export PATH="$HOME/.local/opt/openjarvis/venv/bin:$PATH"
+export PATH="$HOME/.local/opt/openjarvis/venv/bin:$HOME/.local/bin:$PATH"
+if ! curl -fsS http://127.0.0.1:8000/v1/models | grep -Fq -- "$OJ_MODEL"; then
+    systemd-run --user --collect --unit=oj-qwen "$HOME/.local/bin/jarvis" serve --host 127.0.0.1 --port 8000 -e llamacpp -m "$OJ_MODEL"
+    for attempt in {1..60}; do
+        curl -fs http://127.0.0.1:8000/v1/models | grep -Fq -- "$OJ_MODEL" && break
+        sleep 0.5
+    done
+fi
+export OJ_ORB="$HOME/.local/opt/openjarvis/orb.js"
+export LD_PRELOAD="$HOME/.local/opt/openjarvis/orb.so"
+exec "$HOME/.local/opt/openjarvis/openjarvis-desktop"

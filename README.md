@@ -1,3 +1,18 @@
+# Jarvis · OpenJarvis Orb edition
+
+> [!WARNING]
+> **Experimental Linux integration. Performance tuning is ongoing.** Fullscreen animation can use an entire CPU core. With limited free VRAM, try **Hide orb** before starting a large model.
+
+Credit for the original 3D orb and assistant goes to **[strangedeev](https://github.com/strangedeev/jarvis)**. See [the original OrbScene.jsx](jarvis-ui/src/OrbScene.jsx). This fork adds an independent SVG interpretation for [OpenJarvis Desktop](https://github.com/open-jarvis/OpenJarvis), built by the OpenJarvis team and contributors.
+
+**[Install the OpenJarvis edition on Linux](openjarvis-orb/README.md)** · [Source files](openjarvis-orb/desktop-orb)
+
+The Linux edition uses a local model server. It runs separately from the original voice assistant described below. Follow only the guide for the edition you want.
+
+---
+
+## Original project by strangedeev
+
 # J.A.R.V.I.S.
 
 > *Just A Rather Very Intelligent System*
